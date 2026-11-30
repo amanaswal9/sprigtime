@@ -1,0 +1,141 @@
+# Builds the app for every platform on GitHub's machines, which are free for
+# public open source repositories. macOS can only be built on a Mac, so this is
+# how the macOS packages are made.
+#
+# Runs when you push a version tag (git tag v1.0.0 && git push --tags) or when
+# you start it by hand from the Actions tab. The packages are attached to the
+# run as downloadable artifacts.
+
+# Every third-party action is pinned to an exact commit (the tag it was taken
+# from is in the comment), so a moved or hijacked tag can't change what runs.
+
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run licenses
+
+  desktop:
+    name: Desktop (${{ matrix.name }})
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            args: ""
+            bundle: src-tauri/target/release/bundle
+          - name: macOS
+            os: macos-latest
+            # One build that runs natively on both Apple silicon and Intel Macs.
+            args: "--target universal-apple-darwin"
+            bundle: src-tauri/target/universal-apple-darwin/release/bundle
+          - name: Linux
+            # The oldest supported Ubuntu, so the packages run on as many distros as possible.
+            os: ubuntu-22.04
+            args: ""
+            bundle: src-tauri/target/release/bundle
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Linux build libraries
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+          NO_STRIP: true
+        run: npx tauri build ${{ matrix.args }}
+
+      # SHA-256 checksums, so people can check a download wasn't tampered with.
+      - name: Checksums
+        shell: bash
+        run: |
+          cd "${{ matrix.bundle }}"
+          files=$(find . -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.dmg' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \))
+          # macOS has shasum instead of sha256sum.
+          if command -v sha256sum >/dev/null; then sha256sum $files; else shasum -a 256 $files; fi > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sprigtime-${{ matrix.name }}
+          # Each system only makes its own package types; the rest match nothing.
+          path: |
+            ${{ matrix.bundle }}/nsis/*.exe
+            ${{ matrix.bundle }}/msi/*.msi
+            ${{ matrix.bundle }}/dmg/*.dmg
+            ${{ matrix.bundle }}/deb/*.deb
+            ${{ matrix.bundle }}/rpm/*.rpm
+            ${{ matrix.bundle }}/appimage/*.AppImage
+            ${{ matrix.bundle }}/SHA256SUMS.txt
+          if-no-files-found: error
+
+  android:
+    name: Android
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Build APK
+        working-directory: android
+        # The repository is edited on Windows, which doesn't keep the executable bit.
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sprigtime-Android
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

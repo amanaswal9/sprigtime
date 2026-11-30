@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/* Dark styles apply when <html> has the .dark class. The theme service adds it
+   for Dark, AMOLED, and System when the OS is in dark mode. AMOLED also adds
+   .amoled, which only swaps the background colours for true black. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Every colour in the app comes from these variables, so a
+   restyle only touches this block. Components use the Tailwind names that map
+   onto them further down (bg-surface, text-muted, bg-accent and so on). */
+:root {
+  --color-bg: #f6f7f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef0ec;
+  --color-fg: #1a1f1b;
+  --color-muted: #5f6b63;
+  --color-line: #d8ddd6;
+
+  --color-focus: #d9452e; /* focus sessions */
+  --color-break: #3b7a4b; /* breaks */
+  --color-accent: var(--color-focus);
+  --color-on-accent: #ffffff;
+
+  --color-success: #2f7d4a;
+  --color-warning: #a86a00;
+  --color-danger: #c2361f;
+}
+
+.dark {
+  --color-bg: #111412;
+  --color-surface: #1a1e1b;
+  --color-surface-2: #232824;
+  --color-fg: #e9ede8;
+  --color-muted: #94a198;
+  --color-line: #2e3530;
+
+  --color-focus: #ff6d55;
+  --color-break: #7cbd8a;
+  --color-on-accent: #111412;
+
+  --color-success: #6cc48a;
+  --color-warning: #e3a740;
+  --color-danger: #ff7a66;
+  color-scheme: dark;
+}
+
+/* AMOLED: pure black background so OLED pixels switch off. Cards stay black
+   too and are told apart by their borders instead of a lighter fill. */
+.dark.amoled {
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-2: #121212;
+  --color-line: #262626;
+  --color-fg: #f2f2f2;
+  --color-muted: #9a9a9a;
+  --color-on-accent: #000000;
+}
+
+/* Retro style, inspired by 2000s handheld RPGs. It works with every colour
+   mode: light is a daytime meadow, dark is the same route at night, and
+   AMOLED is pure black. The rules that change shapes (not just colours) are
+   further down. Extra variables used only by Retro:
+     --tile-a, --tile-b  the two tones of the tiled background
+     --rim               the thin inner line of the text boxes
+     --press             the hard shadow under buttons */
+.retro {
+  --color-bg: #cde6ad;
+  --color-surface: #fbfbf2;
+  --color-surface-2: #e2ecd3;
+  --color-fg: #1f2a44;
+  --color-muted: #4a586e;
+  --color-line: #1f2a44;
+
+  --color-focus: #df4f39;
+  --color-break: #349347;
+  --color-on-accent: #ffffff;
+
+  --color-success: #2c8a3d;
+  --color-warning: #9e6a00;
+  --color-danger: #c23a2a;
+
+  --tile-a: #cde6ad;
+  --tile-b: #c6e1a4;
+  --rim: #9db8dc;
+  --press: #1f2a44;
+
+  --radius-control: 4px;
+  --radius-panel: 8px;
+}
+
+.retro.dark {
+  --color-bg: #142130;
+  --color-surface: #1c2a3d;
+  --color-surface-2: #26364d;
+  --color-fg: #eef2f7;
+  --color-muted: #a7b4c6;
+  --color-line: #d6e2f2;
+
+  --color-focus: #ff6a52;
+  --color-break: #6cc67a;
+  --color-on-accent: #10161f;
+
+  --color-success: #79cf89;
+  --color-warning: #efb24a;
+  --color-danger: #ff7a66;
+
+  --tile-a: #142130;
+  --tile-b: #172537;
+  --rim: #4f6e9c;
+  --press: #070c13;
+}
+
+.retro.dark.amoled {
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-2: #161616;
+  --color-fg: #f2f2f2;
+  --color-muted: #a0a0a0;
+  --color-line: #e6e6e6;
+  --color-on-accent: #000000;
+
+  --tile-a: #000000;
+  --tile-b: #060606;
+  --rim: #3c3c3c;
+  --press: #3a3a3a;
+}
+
+/* During breaks the accent colour switches to green across the whole app. */
+[data-session="shortBreak"],
+[data-session="longBreak"] {
+  --color-accent: var(--color-break);
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-fg: var(--color-fg);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-accent: var(--color-accent);
+  --color-on-accent: var(--color-on-accent);
+  --color-focus: var(--color-focus);
+  --color-break: var(--color-break);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+
+  /* One typeface everywhere: Fira Sans (SIL Open Font License), bundled with
+     the app so it works offline. The fallbacks only show if it fails to load. */
+  --font-sans: "Fira Sans", system-ui, sans-serif;
+  /* Pixel font (SIL Open Font License) for headings and the timer in the Retro theme. */
+  --font-pixel: "Jersey 10", "Fira Sans", system-ui, sans-serif;
+
+  --radius-control: 0.75rem;
+  --radius-panel: 1rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  /* The app scrolls inside its own panes; the page itself never should. */
+  html,
+  body {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    /* No grey flash when tapping things in the Android WebView. */
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Motion. Everything animates transform and opacity only (cheap for the GPU,
+   so it stays smooth on ordinary phones) and uses one shared easing curve.
+   With reduced motion (see .reduce-motion below) the same things fade
+   instead of sliding or scaling. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Each screen slides up a few pixels and fades in when you open it. */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter {
+  animation: page-in 260ms var(--ease-out) both;
+}
+
+/* List items (tasks, history days) fade in, a little after one another. */
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.item-enter {
+  animation: item-in 280ms var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 10) * 30ms);
+}
+
+/* Dialogs grow in from slightly smaller while the backdrop fades. */
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+dialog[open] {
+  animation: dialog-in 240ms var(--ease-out);
+}
+dialog[open]::backdrop {
+  animation: backdrop-in 240ms ease-out;
+}
+
+/* Short entrance for the "session complete" banner. */
+@keyframes celebrate-in {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  60% { opacity: 1; transform: translateY(0) scale(1.01); }
+  100% { transform: none; }
+}
+.celebrate { animation: celebrate-in 420ms var(--ease-out) both; }
+
+/* Buttons give a little under the finger or mouse. */
+.btn {
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out), filter 160ms ease, background-color 200ms ease, color 200ms ease;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* While the theme changes, colours cross-fade instead of snapping. The class
+   is only present for a moment (see services/theme.ts). */
+.theme-changing,
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease, fill 350ms ease, stroke 350ms ease, box-shadow 350ms ease !important;
+}
+
+main {
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion: keep soft fades, drop movement. Set by services/theme.ts
+   from the Animations setting or the operating system. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reduce-motion .page-enter,
+.reduce-motion .item-enter,
+.reduce-motion .celebrate,
+.reduce-motion dialog[open] {
+  animation-name: fade-in;
+  animation-delay: 0ms;
+}
+.reduce-motion .btn:active:not(:disabled) {
+  transform: none;
+}
+.reduce-motion main {
+  scroll-behavior: auto;
+}
+.reduce-motion .animate-spin {
+  animation-duration: 2.5s;
+}
+
+/* Retro theme shapes. These rules are outside any layer on purpose, so they
+   win over the Tailwind utility classes on the same elements. */
+
+/* A faint two-tone tile pattern on the background, like a grass field. */
+.retro body {
+  background-image: repeating-conic-gradient(var(--tile-a) 0 25%, var(--tile-b) 0 50%);
+  background-size: 24px 24px;
+}
+
+/* Panels look like RPG text boxes: thick outline with a thin inner rim. */
+.retro .panel {
+  border: 3px solid var(--color-line);
+  box-shadow: inset 0 0 0 3px var(--color-surface), inset 0 0 0 5px var(--rim);
+}
+.retro .panel.border-dashed {
+  border-style: dashed;
+}
+
+/* Buttons sit on a hard shadow and press down when clicked. */
+.retro .btn {
+  border: 3px solid var(--color-line);
+  box-shadow: 0 4px 0 var(--press);
+}
+.retro .btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--press);
+}
+.retro .btn-ghost {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Square corners for tab strips, pills, switches and form fields. */
+.retro [role="radiogroup"] {
+  border: 3px solid var(--color-line);
+  border-radius: 6px;
+}
+.retro [role="radiogroup"] > [role="radio"],
+.retro .rounded-full,
+.retro [role="switch"],
+.retro [role="switch"] > span {
+  border-radius: 3px;
+}
+.retro input:not([type="range"]):not([type="radio"]):not([type="checkbox"]),
+.retro select,
+.retro textarea {
+  border: 2px solid var(--color-line);
+  border-radius: 4px;
+}
+
+/* Pixel font for headings, the app name and the timer. */
+.retro h1,
+.retro h2,
+.retro h3,
+.retro .heading,
+.retro .brand,
+.retro .timer-digits,
+.retro .timer-label {
+  font-family: var(--font-pixel);
+  /* Jersey 10 has a single weight; never let the browser fake a bold version. */
+  font-weight: 400;
+  font-synthesis: none;
+}
+/* Jersey 10 draws smaller than Fira Sans at the same size, so size it up. */
+.retro h1 {
+  font-size: 2rem;
+}
+.retro h2,
+.retro .heading,
+.retro .brand {
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+.retro .timer-digits {
+  font-size: clamp(5rem, 24vw, 8rem);
+  letter-spacing: 0.03em;
+}
+.retro .timer-label {
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+}
+
+/* Heavier dividers around the navigation to match the panels. */
+.retro .side-nav {
+  border-right-width: 3px;
+}
+.retro nav.md\:hidden {
+  border-top-width: 3px;
+}
+
+/* A small arrow points at the selected menu item, like a game menu cursor.
+   Every item gets the slot so the labels stay lined up. */
+.retro .side-nav a::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-right: -0.25rem;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid transparent;
+}
+.retro .side-nav a[aria-current="page"] {
+  background: transparent;
+}
+.retro .side-nav a[aria-current="page"]::before {
+  border-left-color: var(--color-fg);
+}
+
+@layer utilities {
+  /* Keep content clear of the Android status and gesture bars (zero on Windows).
+     Capacitor sets --safe-area-inset-*, which is more reliable than env() on
+     older WebViews; env() is the fallback. */
+  .pt-safe { padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); }
+  .pb-safe { padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
+  .pl-safe { padding-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px)); }
+  .pr-safe { padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px)); }
+  .tabular { font-variant-numeric: tabular-nums; }
+}

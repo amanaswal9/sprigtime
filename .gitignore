@@ -1,0 +1,28 @@
+node_modules/
+dist/
+dist-linux/
+coverage/
+playwright-report/
+test-results/
+*.log
+.vite/
+.DS_Store
+
+# Tauri / Rust build output
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Android build output (the android/ project itself is committed)
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/app/release/
+*.keystore
+*.jks
+android/keystore.properties
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/

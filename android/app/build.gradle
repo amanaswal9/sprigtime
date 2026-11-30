@@ -1,0 +1,86 @@
+apply plugin: 'com.android.application'
+
+// Release signing.
+// android/keystore.properties (git-ignored) says where the key is, and nothing
+// secret:
+//   storeFile=C:/path/to/sprigtime-release.jks
+//   keyAlias=sprigtime
+// The password is never written to a file. It comes from the
+// SPRIGTIME_KEYSTORE_PASSWORD environment variable, which
+// scripts/android-release.ps1 sets for a single build after asking for it.
+// Without keystore.properties, assembleRelease makes an unsigned APK.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def keystorePassword = System.getenv('SPRIGTIME_KEYSTORE_PASSWORD')
+def canSign = keystorePropsFile.exists() && keystorePassword
+
+// A release build that should be signed but has no password stops with a clear
+// message, instead of quietly producing an unsigned APK.
+gradle.taskGraph.whenReady { graph ->
+    def wantsRelease = graph.allTasks.any { it.name.toLowerCase().contains('release') }
+    if (wantsRelease && keystorePropsFile.exists() && !keystorePassword) {
+        throw new GradleException('No keystore password. Build releases with: npm run android:release')
+    }
+}
+
+android {
+    namespace = "com.personal.sprigtime"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.personal.sprigtime"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // Bump versionCode for every release you install over an older one.
+        versionCode 1
+        versionName "1.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (canSign) {
+                storeFile file(keystoreProps['storeFile'])
+                keyAlias keystoreProps['keyAlias']
+                // A PKCS12 keystore uses one password for the store and the key.
+                storePassword keystorePassword
+                keyPassword keystorePassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (canSign) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
