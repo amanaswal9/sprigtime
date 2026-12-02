@@ -11,6 +11,73 @@ A free and open source focus timer, built around the Pomodoro technique, for Win
 
 Everything stays on your device. There are no accounts, no servers, no ads and no tracking, and the app works fully offline.
 
+## Demo
+
+[![Sprigtime running on Windows, macOS, Linux and Android](docs/media/sprigtime-demo.gif)](docs/media/sprigtime-demo.mp4)
+
+Click the animation for the full video (76 seconds, no sound). The tasks and history shown are example data.
+
+## Screenshots
+
+| Timer | Statistics |
+|---|---|
+| ![Timer on Windows](docs/media/windows/timer.png) | ![Statistics on macOS](docs/media/macos/statistics.png) |
+| Windows, dark | macOS, dark |
+| ![Timer on Linux](docs/media/linux/timer.png) | ![Retro style on Windows](docs/media/windows/retro-light.png) |
+| Linux, light | Windows, Retro style in light |
+
+<p>
+  <img src="docs/media/android/timer.png" width="32%" alt="Timer on Android">
+  <img src="docs/media/android/tasks.png" width="32%" alt="Tasks on Android">
+  <img src="docs/media/android/statistics.png" width="32%" alt="Statistics on Android">
+</p>
+
+Every screen on each system:
+
+<details>
+<summary>Windows</summary>
+<p>
+  <img src="docs/media/windows/timer.png" width="49%" alt="Timer on Windows">
+  <img src="docs/media/windows/tasks.png" width="49%" alt="Tasks on Windows">
+  <img src="docs/media/windows/history.png" width="49%" alt="History on Windows">
+  <img src="docs/media/windows/statistics.png" width="49%" alt="Statistics on Windows">
+  <img src="docs/media/windows/settings.png" width="49%" alt="Settings on Windows">
+</p>
+</details>
+
+<details>
+<summary>macOS</summary>
+<p>
+  <img src="docs/media/macos/timer.png" width="49%" alt="Timer on macOS">
+  <img src="docs/media/macos/tasks.png" width="49%" alt="Tasks on macOS">
+  <img src="docs/media/macos/history.png" width="49%" alt="History on macOS">
+  <img src="docs/media/macos/statistics.png" width="49%" alt="Statistics on macOS">
+  <img src="docs/media/macos/settings.png" width="49%" alt="Settings on macOS">
+</p>
+</details>
+
+<details>
+<summary>Linux</summary>
+<p>
+  <img src="docs/media/linux/timer.png" width="49%" alt="Timer on Linux">
+  <img src="docs/media/linux/tasks.png" width="49%" alt="Tasks on Linux">
+  <img src="docs/media/linux/history.png" width="49%" alt="History on Linux">
+  <img src="docs/media/linux/statistics.png" width="49%" alt="Statistics on Linux">
+  <img src="docs/media/linux/settings.png" width="49%" alt="Settings on Linux">
+</p>
+</details>
+
+<details>
+<summary>Android</summary>
+<p>
+  <img src="docs/media/android/timer.png" width="32%" alt="Timer on Android">
+  <img src="docs/media/android/tasks.png" width="32%" alt="Tasks on Android">
+  <img src="docs/media/android/history.png" width="32%" alt="History on Android">
+  <img src="docs/media/android/statistics.png" width="32%" alt="Statistics on Android">
+  <img src="docs/media/android/settings.png" width="32%" alt="Settings on Android">
+</p>
+</details>
+
 ## Features
 
 Timer
@@ -109,7 +176,7 @@ assets/         icon sources
 scripts/        icon generation, licence check
 packaging/      Linux Docker build and smoke test
 .github/        GitHub Actions build for every platform
-docs/           architecture and development notes
+docs/           architecture and development notes, screenshots and demo video
 licenses/       licence texts of bundled third-party assets
 ```
 
