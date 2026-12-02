@@ -17,7 +17,9 @@ Everything stays on your device. There are no accounts, no servers, no ads and n
 
 The full video (76 seconds, no sound):
 
-https://github.com/user-attachments/assets/0a54b928-a363-46db-af4e-df5c758adea2
+
+https://github.com/user-attachments/assets/6d32a035-145e-4f02-9380-2be9877f41fb
+
 
 The tasks and history shown are example data. You can also [download the video](https://github.com/amanaswal9/sprigtime/raw/main/docs/media/sprigtime-demo.mp4) (3 MB).
 
