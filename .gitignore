@@ -6,6 +6,7 @@ playwright-report/
 test-results/
 *.log
 .vite/
+.vitest/
 .DS_Store
 
 # Tauri / Rust build output

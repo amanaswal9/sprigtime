@@ -382,7 +382,7 @@ main {
 }
 
 @layer utilities {
-  /* Keep content clear of the Android status and gesture bars (zero on Windows).
+  /* Keep content clear of the Android status and gesture bars (zero on the desktop).
      Capacitor sets --safe-area-inset-*, which is more reliable than env() on
      older WebViews; env() is the fallback. */
   .pt-safe { padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); }

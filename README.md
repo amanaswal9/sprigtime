@@ -124,7 +124,7 @@ Settings
 | Desktop | Tauri 2 (WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux) with notification, window-state and single-instance plugins |
 | Tests | Vitest, React Testing Library, fake-indexeddb, Playwright |
 
-Every dependency is open source. `npm run licenses` lists the licence of each package that ships in the app.
+Every library that ships in the app is open source, and `npm run licenses` checks the npm ones. The app draws its window with the web view that comes with the system: WebKitGTK on Linux is open source, while WebView2 on Windows, WKWebView on macOS and Android System WebView belong to those systems and are not part of this project. On a Windows 10 computer without WebView2, the installer downloads it from Microsoft.
 
 ## Getting started
 

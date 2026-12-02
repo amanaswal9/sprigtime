@@ -9,7 +9,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/common/States
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TaskDialog } from "@/components/tasks/TaskDialog";
 import { TaskRow } from "@/components/tasks/TaskRow";
-import { useSettingsStore } from "@/stores/settingsStore";
+import { useShortcutHint } from "@/features/shortcuts/useShortcutHint";
 import { useTasksStore } from "@/stores/tasksStore";
 import { useTimerStore } from "@/stores/timerStore";
 import type { Task } from "@/types";
@@ -26,7 +26,7 @@ export default function TasksPage() {
   const navigate = useNavigate();
   const location = useLocation();
   // Shown in the button's tooltip so people can learn the shortcut.
-  const newTaskKey = useSettingsStore((s) => s.settings.keyBindings.newTask);
+  const newTaskHint = useShortcutHint("newTask", "New task");
 
   const [filter, setFilter] = useState<Filter>("open");
   // `editing` is null while a new task is being added.
@@ -58,7 +58,7 @@ export default function TasksPage() {
       <PageHeader
         title="Tasks"
         actions={
-          <Button onClick={openNew} title={newTaskKey ? `New task (${newTaskKey})` : "New task"}>
+          <Button onClick={openNew} title={newTaskHint}>
             <Plus className="size-4" aria-hidden />
             New task
           </Button>

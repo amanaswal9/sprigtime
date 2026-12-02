@@ -10,12 +10,13 @@ const FOSS = new Set([
   "OFL-1.1", "Unlicense", "CC0-1.0", "BlueOak-1.0.0", "Python-2.0", "Zlib",
 ]);
 
-// A licence expression like "(MIT OR Apache-2.0)" is fine if any option is FOSS.
+// A licence expression like "(MIT OR Apache-2.0)" is fine if any option is
+// FOSS, but with AND every part has to be.
 function isFoss(expr) {
   return String(expr)
     .replace(/[()]/g, "")
-    .split(/\s+(?:OR|AND)\s+/)
-    .some((id) => FOSS.has(id.trim()));
+    .split(/\s+OR\s+/)
+    .some((option) => option.split(/\s+AND\s+/).every((id) => FOSS.has(id.trim())));
 }
 
 const tree = JSON.parse(execSync("npm ls --omit=dev --all --json", { encoding: "utf8", maxBuffer: 64 << 20 }));

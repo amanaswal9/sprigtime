@@ -1,4 +1,4 @@
-﻿import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const visibleNav = (page: Page) => page.getByRole("navigation", { name: "Main" }).filter({ visible: true });
 

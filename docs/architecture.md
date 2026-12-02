@@ -83,7 +83,7 @@ interface TimerState {
 
 ### Engine
 
-`features/timer/engine.ts` exposes pure functions `(state, config, now), then { state, effects }`:
+`features/timer/engine.ts` exposes pure functions that take `(state, config, now)` and return `{ state, effects }`:
 `start`, `pause`, `reset`, `skip`, `switchType`, `setTask`, `applyConfig`, `reconcile`. Effects are data:
 `record` (store a session), `schedule` / `cancel` (OS notification), `finished` (sound + banner).
 
@@ -181,6 +181,6 @@ Desktop notifications need the app running (minimised or in the background is fi
 - TypeScript 6 rather than 7: TypeScript 7 is the new native compiler; 6 avoids tooling gaps. Upgrade later.
 - Hash routing: identical behaviour under Capacitor's and Tauri's local origins.
 - IndexedDB on both platforms: one persistence layer and one set of tests. Capacitor's WebView storage is app-private and survives updates; it's removed by uninstalling or "Clear storage".
-- Synthesised sounds (Web Audio): no audio files, works offline, identical on both platforms.
+- Synthesised sounds (Web Audio): no audio files, works offline, identical on every platform.
 - Native dialogs avoided: confirmations are in-app `<dialog>`s; WebViews handle `window.confirm` inconsistently.
-- Exact alarms on Android: the brief originally ruled them out, but inexact alarms were measured arriving up to ~75% of the session length late (an 18-minute window for a 25-minute session), which defeats a timer. Switched to `USE_EXACT_ALARM` on 2026-11-30 at the owner's request. (Google Play restricts `USE_EXACT_ALARM` to alarm/timer/calendar apps; this app is sideloaded for personal use.)
+- Exact alarms on Android: inexact alarms were measured arriving up to ~75% of the session length late (an 18-minute window for a 25-minute session), which defeats a timer, so the app uses `USE_EXACT_ALARM`. Google Play allows that permission only for alarm, timer and calendar apps.

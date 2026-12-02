@@ -107,6 +107,12 @@ describe("hostile backup files", () => {
     expect(validateBackup(await backupWith((b) => (b.data.tasks[0].completedSessions = 2.5)))).toMatchObject({ ok: false });
   });
 
+  it("reports empty entries in a list instead of failing on them", async () => {
+    const result = validateBackup(await backupWith((b) => b.data.tasks.push(null)));
+    expect(result).toEqual({ ok: false, errors: ["Task 2 is not an object."] });
+    expect(validateBackup(await backupWith((b) => b.data.sessions.unshift(null)))).toMatchObject({ ok: false });
+  });
+
   it("keeps only the fields the app knows about", async () => {
     const text = await backupWith((b) => {
       b.data.tasks[0].payload = "<img src=x onerror=alert(1)>";

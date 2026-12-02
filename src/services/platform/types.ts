@@ -1,8 +1,8 @@
 // The one boundary between the shared React app and the operating system.
 //
 // UI code and stores only ever talk to `PlatformService`. Each runtime
-// (plain browser / tests, Capacitor on Android, Tauri on Windows) provides
-// its own adapter. Adding a native capability means adding a method here
+// (plain browser / tests, Capacitor on Android, Tauri on the desktop)
+// provides its own adapter. Adding a native capability means adding a method here
 // and implementing it in every adapter.
 
 // "windows", "macos" and "linux" are the desktop builds (Tauri).
@@ -27,7 +27,7 @@ export interface AppLifecycleHandlers {
   // App went to the background (Android pause, window minimised/hidden).
   onPause?: () => void;
   // A scheduled session end was reached according to a native timer, even if
-  // the web view's own timers are throttled (Windows, minimised window).
+  // the web view's own timers are throttled (desktop, minimised window).
   onTimerDue?: () => void;
 }
 

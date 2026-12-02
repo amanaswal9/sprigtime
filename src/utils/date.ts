@@ -51,11 +51,6 @@ export function parseDayKey(key: string): number {
   return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1).getTime();
 }
 
-// Number of local calendar days from a to b (both day starts), inclusive of a, exclusive of b.
-export function daysBetween(aDayStart: number, bDayStart: number): number {
-  return Math.round((startOfDay(bDayStart) - startOfDay(aDayStart)) / DAY);
-}
-
 // mm:ss, or h:mm:ss over an hour. Rounds up so 0.2 s left shows 00:01, not 00:00.
 export function formatClock(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));
@@ -85,9 +80,7 @@ export function formatHoursShort(ms: number): string {
 }
 
 const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
-const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short" });
 const longDayFmt = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
 export const formatTime = (ts: number) => timeFmt.format(ts);
-export const formatDay = (ts: number) => dayFmt.format(ts);
 export const formatLongDay = (ts: number) => longDayFmt.format(ts);

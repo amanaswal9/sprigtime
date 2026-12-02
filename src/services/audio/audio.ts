@@ -1,7 +1,7 @@
 import type { CompletionSound } from "@/types";
 
 // In-app sounds, synthesised with the Web Audio API: no audio files to ship,
-// works offline, identical on Android and Windows.
+// works offline, identical on every platform.
 //
 // Browsers only allow audio after a user gesture, so `unlock()` is called from
 // the Start button; sounds requested before that are skipped silently.

@@ -104,7 +104,6 @@ function sessionErrors(s: unknown, i: number): string | null {
   return bad.length ? `Session ${i + 1} has invalid ${bad.join(", ")}.` : null;
 }
 
-// Parse and fully validate a backup file's text. Nothing is written.
 // Copies of a validated record with only the fields the app knows about.
 const pickTask = (t: Task): Task => ({
   id: t.id,
@@ -129,6 +128,7 @@ const pickSession = (s: SessionRecord): SessionRecord => ({
   taskId: s.taskId,
 });
 
+// Parse and fully validate a backup file's text. Nothing is written.
 export function validateBackup(text: string): ValidationResult {
   if (text.length > MAX_BACKUP_BYTES) return { ok: false, errors: ["The file is too large to be a backup from this app."] };
   let raw: unknown;
@@ -159,15 +159,18 @@ export function validateBackup(text: string): ValidationResult {
     const e = sessionErrors(s, i);
     if (e) errors.push(e);
   });
-  const dupTask = new Set<string>();
-  for (const t of tasks as Task[]) {
-    if (dupTask.has(t.id)) errors.push(`Task id "${t.id}" appears twice.`);
-    dupTask.add(t.id);
-  }
-  const dupSession = new Set<string>();
-  for (const s of sessions as SessionRecord[]) {
-    if (dupSession.has(s.id)) errors.push(`Session id "${s.id}" appears twice.`);
-    dupSession.add(s.id);
+  // Ids are compared only once every record is known to be a proper object.
+  if (errors.length === 0) {
+    const dupTask = new Set<string>();
+    for (const t of tasks as Task[]) {
+      if (dupTask.has(t.id)) errors.push(`Task id "${t.id}" appears twice.`);
+      dupTask.add(t.id);
+    }
+    const dupSession = new Set<string>();
+    for (const s of sessions as SessionRecord[]) {
+      if (dupSession.has(s.id)) errors.push(`Session id "${s.id}" appears twice.`);
+      dupSession.add(s.id);
+    }
   }
   if (errors.length) {
     const shown = errors.slice(0, 5);

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The tooltip of the New task button names a changed shortcut the way your system does (Ctrl or Cmd).
+- A damaged backup with an empty entry is refused with a clear message.
+- The Data section of Settings says that each device keeps its own data, on every system.
+- Removed an unused Google Gradle plugin, unused icons and other leftovers from the project templates. The Gradle download is now checked against its SHA-256.
+
 ## 1.0.0 (2026-12-01)
 
 First release of Sprigtime: Windows, macOS and Linux (Tauri 2) and Android (Capacitor 8) from one React codebase, fully offline, GPL-3.0-or-later.
@@ -60,17 +67,19 @@ First release of Sprigtime: Windows, macOS and Linux (Tauri 2) and Android (Capa
 | Check | Result |
 |---|---|
 | Type check | clean |
-| Unit and component tests | 94 passing |
+| Unit and component tests | 121 passing |
+| Rust tests | 3 passing |
 | End-to-end tests (desktop and phone sizes) | 12 passing, also repeated 108 times without a failure |
 | Windows build | installer and MSI build without warnings; the app launches and renders |
-| Android build | debug and unsigned release APKs build; installs and runs on an Android 16 (API 37) emulator |
+| Android build | debug and signed release APKs build and install |
+| Android on a phone | signed release on a phone with Android 17: every screen, and a one-minute session in the background whose notification came 24 ms after the end |
 | Android behaviour on the emulator | permission prompt on first Start; correct time after the process was killed and the app reopened; notification delivered by Android with the app killed; exact alarm fired on the second it was due |
-
 | Linux build | `.deb`, `.rpm` and AppImage build in Docker (Debian 12) |
 | Linux on a clean system | the `.deb` installs on fresh Debian 12 with its dependencies, the app starts and renders correctly (screenshot in `dist-linux/`) |
 | Linux on a desktop | the AppImage runs as a window on Ubuntu 26.04 (WSL), once its sound library is present and the DMA-BUF renderer is off (now automatic) |
+| macOS | the universal `.dmg` installs and runs on a GitHub macOS machine: import, tasks, timer and statistics |
 
-Not yet tested: macOS (needs a Mac or the GitHub build), the `.rpm` on Fedora, a physical Android phone, Android 7 to 12, desktop notification delivery from the installed apps, and backup file locations on each platform.
+Not yet tested: notifications and sound on a Mac, the `.rpm` on Fedora, Android 7 to 12, and desktop notification delivery from the installed apps.
 
 ## Known limitations
 

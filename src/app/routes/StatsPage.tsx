@@ -52,7 +52,6 @@ export default function StatsPage() {
       periods: periodTotals(sessions, now),
     };
     // `today` makes this recompute after midnight.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessions, tasks, range, today]);
 
   // Only show the spinner on the first load, not on later refreshes.

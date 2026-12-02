@@ -2,7 +2,7 @@
 
 ## 1. Environment
 
-Working setup on this machine (Windows 11 Home), last checked 2026-11-30. Both native builds succeed with it.
+Versions the project was last built with on Windows 11. Newer ones should work too.
 
 | Tool | Version | Needed for |
 |---|---|---|
@@ -15,7 +15,7 @@ Working setup on this machine (Windows 11 Home), last checked 2026-11-30. Both n
 | Android Studio, SDK platform API 36, Build-Tools 36.0.0, Platform-Tools, Command-line Tools | | Android build |
 | `JAVA_HOME` (system), `ANDROID_HOME` (user) | set | Android build |
 
-### Installing the tools on a new machine
+### Installing the tools
 
 Run in PowerShell, then open a new terminal so PATH updates apply.
 
@@ -94,7 +94,7 @@ Notifications on Windows
 
 ## 3a. Linux
 
-The Linux packages can be built on any system with Docker, including this Windows machine:
+The Linux packages can be built on any system with Docker, including Windows:
 
 ```powershell
 npm run linux:docker
@@ -147,7 +147,7 @@ git tag v1.0.0
 git push --tags
 ```
 
-Each platform's packages are attached to the run as a downloadable artifact.
+Each platform's packages are attached to the run as a downloadable artifact. For a version tag, the last job also publishes the desktop packages as a GitHub release, with notes from `.github/release-notes/<tag>.md`. The signed APK is built locally (section 4) and attached to the release by hand.
 
 ## 4. Android (Capacitor 8)
 
@@ -201,7 +201,7 @@ Package name `com.personal.sprigtime` (`capacitor.config.ts`, `android/app/build
 - If exact alarms are turned off for the app (Settings, then Apps, then Sprigtime, then Alarms & reminders, Android 12+), the app falls back to inexact alarms without nagging. Inexact alarms were measured arriving late by up to ~75% of the remaining time (an 18-minute window for a 25-minute session).
 - In deep Doze (screen off, unplugged, stationary for a long time) Android allows an app's allow-while-idle alarms at most about once every 9 minutes, so a break ending less than 9 minutes after a focus alert can be held back slightly. Normal use (phone recently used or charging) isn't affected.
 - Recorded session times never depend on any of this; they come from timestamps.
-- `USE_EXACT_ALARM` is restricted on Google Play to alarm, timer and calendar apps. That's fine for a sideloaded personal app; if you ever publish to Play, be ready to justify it (a Pomodoro timer qualifies as a timer).
+- `USE_EXACT_ALARM` is restricted on Google Play to alarm, timer and calendar apps. A focus timer qualifies, but a Play listing would have to declare it.
 - Some manufacturers (Xiaomi, Huawei, OnePlus, Samsung "deep sleeping apps") kill background apps aggressively and may drop scheduled notifications. If alerts go missing, set the app's battery usage to Unrestricted (Settings, then Apps, then Sprigtime, then Battery).
 - Android 13+ asks for notification permission the first time you start a timer. If you deny it, the timer works without alerts; re-enable in Settings, then Apps, then Sprigtime, then Notifications.
 - Auto-start of the next session only happens if the app notices the end within a minute. If the phone was asleep longer, the next session waits for you.

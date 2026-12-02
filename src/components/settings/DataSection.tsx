@@ -117,7 +117,7 @@ export function DataSection() {
   }
 
   return (
-    <SettingsSection title="Data" description="Everything is stored only on this device. Android and Windows keep separate data; use a backup to move it.">
+    <SettingsSection title="Data" description="Everything is stored only on this device. Each device keeps its own data; use a backup to move it.">
       <Row
         label="Stored here"
         description={counts ? `${counts.tasks} task${counts.tasks === 1 ? "" : "s"} and ${counts.sessions} recorded session${counts.sessions === 1 ? "" : "s"}` : "Counting"}

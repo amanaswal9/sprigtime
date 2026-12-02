@@ -3,7 +3,7 @@
 // Desktop icons go to src-tauri/icons, Android ones to android/app/src/main/res,
 // and the browser tab icon to public/favicon.svg.
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { TILE_HEX, encodeIco, iconPng, spriteSvg, statusBarVector } from "./pixel-icon.mjs";
 
@@ -18,14 +18,14 @@ const write = (path, data) => {
 // background, so it sits directly on the taskbar, dock or browser tab.
 const bare = { tile: false };
 
-// 1. Master image. Tauri builds the macOS .icns and the Windows Store logos from it.
+// 1. Master image. Tauri builds the macOS .icns from it.
 write("assets/app-icon.png", iconPng(1024, bare));
 run("npx tauri icon assets/app-icon.png");
 
 // 2. Sizes that people see most, redrawn at whole-pixel scales so the pixel
 //    art stays sharp instead of being resampled from the 1024 px master.
 const icons = "src-tauri/icons";
-for (const [file, size] of [["32x32.png", 32], ["64x64.png", 64], ["128x128.png", 128], ["128x128@2x.png", 256], ["icon.png", 512]]) {
+for (const [file, size] of [["32x32.png", 32], ["128x128.png", 128], ["128x128@2x.png", 256]]) {
   write(`${icons}/${file}`, iconPng(size, bare));
 }
 write(`${icons}/icon.ico`, encodeIco([16, 24, 32, 48, 64, 256].map((size) => ({ size, png: iconPng(size, bare) }))));
@@ -66,9 +66,10 @@ write(`${res}/drawable/ic_stat_sprigtime.xml`, statusBarVector());
 // 4. Browser tab icon.
 write("public/favicon.svg", spriteSvg("large", bare));
 
-// Tauri also writes Android and iOS sets that this project doesn't use.
-for (const dir of ["android", "ios"]) {
-  const p = join(root, icons, dir);
-  if (existsSync(p)) rmSync(p, { recursive: true, force: true });
+// Tauri also writes phone sets, Windows Store logos and extra sizes that this
+// project doesn't use. Keep only the files listed in src-tauri/tauri.conf.json.
+const used = new Set(["32x32.png", "128x128.png", "128x128@2x.png", "icon.icns", "icon.ico"]);
+for (const name of readdirSync(join(root, icons))) {
+  if (!used.has(name)) rmSync(join(root, icons, name), { recursive: true, force: true });
 }
 console.log("Icons updated. Run `cargo clean --release -p sprigtime` in src-tauri before the next desktop build so it picks them up.");
