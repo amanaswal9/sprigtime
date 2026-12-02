@@ -157,8 +157,8 @@ npm run dev
 
 | Build | Path |
 |---|---|
-| Windows installer | `src-tauri/target/release/bundle/nsis/Sprigtime_1.0.0_x64-setup.exe` |
-| Windows MSI | `src-tauri/target/release/bundle/msi/Sprigtime_1.0.0_x64_en-US.msi` |
+| Windows installer | `src-tauri/target/release/bundle/nsis/Sprigtime_1.0.1_x64-setup.exe` |
+| Windows MSI | `src-tauri/target/release/bundle/msi/Sprigtime_1.0.1_x64_en-US.msi` |
 | macOS | `src-tauri/target/universal-apple-darwin/release/bundle/dmg/` (built on a Mac or by GitHub Actions) |
 | Linux | `dist-linux/` (Docker) or `src-tauri/target/release/bundle/{deb,rpm,appimage}/` |
 | Android debug APK | `android/app/build/outputs/apk/debug/app-debug.apk` |

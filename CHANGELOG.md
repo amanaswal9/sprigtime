@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 (2026-12-02)
 
 - The tooltip of the New task button names a changed shortcut the way your system does (Ctrl or Cmd).
 - A damaged backup with an empty entry is refused with a clear message.

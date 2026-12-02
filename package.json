@@ -1,7 +1,7 @@
 {
   "name": "sprigtime",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Sprigtime, a free and open source focus timer using the Pomodoro technique, for Windows, macOS, Linux and Android. Offline, no accounts, no tracking.",
   "license": "GPL-3.0-or-later",

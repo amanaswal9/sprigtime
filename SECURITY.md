@@ -20,13 +20,13 @@ Only the latest release gets security fixes.
 Every release lists SHA-256 checksums in `SHA256SUMS.txt`. To check a file on Windows:
 
 ```powershell
-Get-FileHash .\Sprigtime_1.0.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Sprigtime_1.0.1_x64-setup.exe -Algorithm SHA256
 ```
 
 On Linux or macOS:
 
 ```sh
-sha256sum Sprigtime_1.0.0_amd64.AppImage    # macOS: shasum -a 256 <file>
+sha256sum Sprigtime_1.0.1_amd64.AppImage    # macOS: shasum -a 256 <file>
 ```
 
 The result must match the line for that file in `SHA256SUMS.txt`.

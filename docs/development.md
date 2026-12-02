@@ -77,8 +77,8 @@ npm run tauri:build    # release build + installers
 
 Output:
 
-- `src-tauri/target/release/bundle/nsis/Sprigtime_1.0.0_x64-setup.exe` - per-user installer, no admin rights needed
-- `src-tauri/target/release/bundle/msi/Sprigtime_1.0.0_x64_en-US.msi`
+- `src-tauri/target/release/bundle/nsis/Sprigtime_1.0.1_x64-setup.exe` - per-user installer, no admin rights needed
+- `src-tauri/target/release/bundle/msi/Sprigtime_1.0.1_x64_en-US.msi`
 - `src-tauri/target/release/sprigtime.exe` - the bare executable
 
 The first build compiles all Rust crates (5 to 15 minutes); later builds are incremental.
@@ -104,9 +104,9 @@ That builds inside Debian 12 (`packaging/linux/Dockerfile`) and writes three pac
 
 | Package | For |
 |---|---|
-| `Sprigtime_1.0.0_amd64.AppImage` | Any distro. Make it executable and run it. |
-| `Sprigtime_1.0.0_amd64.deb` | Debian, Ubuntu, Linux Mint, Pop!_OS, elementary and friends |
-| `Sprigtime-1.0.0-1.x86_64.rpm` | Fedora, openSUSE, RHEL, Rocky, Alma |
+| `Sprigtime_1.0.1_amd64.AppImage` | Any distro. Make it executable and run it. |
+| `Sprigtime_1.0.1_amd64.deb` | Debian, Ubuntu, Linux Mint, Pop!_OS, elementary and friends |
+| `Sprigtime-1.0.1-1.x86_64.rpm` | Fedora, openSUSE, RHEL, Rocky, Alma |
 
 Debian 12 is an older base on purpose: what's built against it also runs on newer distros. The packages need WebKitGTK 4.1, which every current distro ships; the `.deb` and `.rpm` pull it in automatically and the AppImage uses the system copy.
 
@@ -143,7 +143,7 @@ Keyboard shortcuts use Cmd where Windows and Linux use Ctrl (Cmd+1 to Cmd+5 swit
 `.github/workflows/build.yml` builds Windows, macOS, Linux and Android on GitHub's machines (free for public repositories) after running the tests and the licence check. It starts when you push a version tag, or by hand from the repository's Actions tab:
 
 ```powershell
-git tag v1.0.0
+git tag v1.0.1
 git push --tags
 ```
 
