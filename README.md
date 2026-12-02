@@ -13,9 +13,9 @@ Everything stays on your device. There are no accounts, no servers, no ads and n
 
 ## Demo
 
-[![Sprigtime running on Windows, macOS, Linux and Android](docs/media/sprigtime-demo.gif)](docs/media/sprigtime-demo.mp4)
+[![Sprigtime running on Windows, macOS, Linux and Android](docs/media/sprigtime-demo.gif)](https://github.com/amanaswal9/sprigtime/raw/main/docs/media/sprigtime-demo.mp4)
 
-Click the animation for the full video (76 seconds, no sound). The tasks and history shown are example data.
+Click the animation to download the full video (76 seconds, 3 MB, no sound). The tasks and history shown are example data.
 
 ## Screenshots
 
